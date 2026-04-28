@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">⚡ AI CORE</div>
+    <button class="new-chat" onclick="newChat()">+ New Chat</button>
+</div>
+<button id="loginBtn" onclick="loginWithGoogle()">Login</button>
+
+<div class="main">
+
+    <div class="chat-area">
+        <div class="messages" id="messages"></div>
+    </div>
+
+ <div class="input-area">
+    <div class="input-box">
+        <button id="micBtn">🎤</button>
+        <input id="userInput" placeholder="Ask anything..." />
+        <button id="sendBtn">Send</button>
+    </div>
+</div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script type="module">
+ 
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { 
+  getAuth, 
+  GoogleAuthProvider, 
+  signInWithPopup, 
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBh2zeGghzJaUaiYb2HKlP9RXr8OFvz8Kk",
+  authDomain: "ai-chat-app-4df81.firebaseapp.com",
+  projectId: "ai-chat-app-4df81",
+  storageBucket: "ai-chat-app-4df81.firebasestorage.app",
+  messagingSenderId: "213958793556",
+  appId: "1:213958793556:web:137fbbe1af7ae6862bd0c1"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+// LOGIN
+window.loginWithGoogle = function () {
+  signInWithPopup(auth, provider)
+    .catch((error) => console.error(error));
+};
+
+// LOGOUT
+window.logoutUser = function () {
+  signOut(auth);
+};
+
+// 🔥 DETECT LOGIN STATE
+onAuthStateChanged(auth, (user) => {
+  const btn = document.getElementById("loginBtn");
+
+  if (user) {
+    console.log("Logged in:", user.email);
+
+    btn.innerText = "Logout";
+    btn.onclick = logoutUser;
+
+  } else {
+    console.log("Logged out");
+
+    btn.innerText = "Login";
+    btn.onclick = loginWithGoogle;
+  }
+});
+</script>
+</script>
+</body>
+</body>
+</html>
